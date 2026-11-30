@@ -10,13 +10,8 @@
 
 namespace skiruta
 {
-  struct ShapeArray
-  {
-    Shape *items[3];
-  };
-
   constexpr double HALF_DIVISOR = 2.0;
-  constexpr std::size_t FIRST_INDEX = 1;
+  constexpr size_t FIRST_INDEX = 1;
   constexpr double RECTANGLE_WIDTH = 4.0;
   constexpr double RECTANGLE_HEIGHT = 6.0;
   constexpr double SQUARE_SIDE = 3.0;
@@ -111,11 +106,11 @@ int main()
   skiruta::XSquare x_square(
       skiruta::X_SQUARE_SIDE, skiruta::point_t{skiruta::X_SQUARE_CENTER_X, skiruta::X_SQUARE_CENTER_Y});
 
-  const skiruta::ShapeArray shapes = {{&rectangle, &square, &x_square}};
-  const std::size_t count = sizeof(shapes.items) / sizeof(shapes.items[0]);
+  skiruta::Shape *const shapes[] = {&rectangle, &square, &x_square};
+  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
   std::cout << "Before scaling: \n";
-  skiruta::printState(shapes.items, count);
+  skiruta::printState(shapes, count);
 
   try
   {
@@ -130,7 +125,7 @@ int main()
     {
       throw std::invalid_argument("factor must be positive");
     }
-    skiruta::scaleAll(shapes.items, count, center, factor);
+    skiruta::scaleAll(shapes, count, center, factor);
   }
   catch (const std::invalid_argument &e)
   {
@@ -139,6 +134,6 @@ int main()
   }
 
   std::cout << "After scaling: \n";
-  skiruta::printState(shapes.items, count);
+  skiruta::printState(shapes, count);
   return 0;
 }
