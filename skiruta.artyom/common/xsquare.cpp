@@ -42,4 +42,9 @@ namespace skiruta
 
     side_ *= factor;
   }
+
+  Shape *XSquare::clone() const
+  {
+    return new XSquare(*this);
+  }
 }

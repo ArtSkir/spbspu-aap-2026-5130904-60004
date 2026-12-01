@@ -13,7 +13,16 @@ namespace skiruta
     virtual void move(point_t p) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double factor) = 0;
+    virtual Shape *clone() const = 0;
     virtual ~Shape() = default;
+
+  protected:
+    Shape() = default;
+    Shape(const Shape &) = default;
+    Shape(Shape &&) noexcept = default;
+    Shape &operator=(const Shape &) = default;
+    Shape &operator=(Shape &&) noexcept = default;
   };
 }
+
 #endif

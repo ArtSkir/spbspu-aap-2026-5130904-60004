@@ -1,24 +1,24 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef XSQUARE_HPP
+#define XSQUARE_HPP
 
 #include "shape.hpp"
 
 namespace skiruta
 {
-  class Rectangle: public Shape
+  class XSquare: public Shape
   {
   public:
-    Rectangle(double width, double height, point_t position);
+    XSquare(double side, point_t position);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape *clone() const override;
 
   private:
-    double width_;
-    double height_;
+    double side_;
     point_t position_;
   };
 }
